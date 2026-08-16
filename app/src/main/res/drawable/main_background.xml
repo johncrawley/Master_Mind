@@ -4,5 +4,5 @@
         android:startColor="?attr/main_background_bottom_color"
         android:centerColor="?attr/main_background_top_color"
         android:endColor="?attr/main_background_top_color"
-        android:angle="90"/>
+        android:angle="135"/>
 </shape>
