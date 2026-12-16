@@ -9,6 +9,8 @@ import static com.jcrawley.codebreaker.game.PegColor.PURPLE;
 import static com.jcrawley.codebreaker.game.PegColor.RED;
 import static com.jcrawley.codebreaker.game.PegColor.YELLOW;
 
+import android.animation.Animator;
+import android.animation.ValueAnimator;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.os.Bundle;
@@ -206,8 +208,20 @@ public class GameFragment extends Fragment implements GameView {
 
     @Override
     public void resetRowBackground(int index){
-        var color = getThemedColor(R.attr.row_color);
-        gridMap.getRow(index).setBackgroundColor(color);
+        if(index != 0){
+            var row = gridMap.getRow(index);
+            resetRowBackground(row);
+        }
+    }
+
+
+    private void resetRowBackground(ViewGroup row){
+        int highlighted = getThemedColor(R.attr.highlighted_row_color);
+        int normal = getThemedColor(R.attr.row_color);
+        var animator = ValueAnimator.ofArgb(highlighted, normal);
+        animator.addUpdateListener(valueAnimator -> row.setBackgroundColor((Integer)valueAnimator.getAnimatedValue()));
+        animator.setDuration(300);
+        animator.start();
     }
 
 
