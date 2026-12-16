@@ -9,8 +9,9 @@ import static com.jcrawley.codebreaker.game.PegColor.PURPLE;
 import static com.jcrawley.codebreaker.game.PegColor.RED;
 import static com.jcrawley.codebreaker.game.PegColor.YELLOW;
 
-import android.animation.Animator;
 import android.animation.ValueAnimator;
+import android.graphics.BlendMode;
+import android.graphics.BlendModeColorFilter;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.os.Bundle;
@@ -285,7 +286,8 @@ public class GameFragment extends Fragment implements GameView {
         if(drawable != null){
             var amended = drawable.mutate();
             var color = context.getColor(colorId);
-            amended.setColorFilter(color, PorterDuff.Mode.LIGHTEN);
+            var colorFilter = new BlendModeColorFilter(color, BlendMode.LIGHTEN);
+            amended.setColorFilter(colorFilter);
             pegView.setBackground(amended);
         }
     }
