@@ -13,7 +13,6 @@ import android.animation.ValueAnimator;
 import android.graphics.BlendMode;
 import android.graphics.BlendModeColorFilter;
 import android.graphics.Color;
-import android.graphics.PorterDuff;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -243,7 +242,7 @@ public class GameFragment extends Fragment implements GameView {
     public void resetAllRows(){
         inputButtonHelper.setInitialized(false);
         initGridWiper();
-        gridWiper.resetAllRows();
+        gridWiper.resetAllRows(viewModel.gameModel.getPreviousRowsUsed());
     }
 
 

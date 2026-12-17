@@ -20,8 +20,8 @@ public class GridWiper {
     }
 
 
-    public void resetAllRows(){
-        resetRowAfterDelay(numberOfRows - 1, 90);
+    public void resetAllRows(int previousRowsUsed){
+        resetRowAfterDelay(previousRowsUsed, 90);
     }
 
 

@@ -9,6 +9,7 @@ public class GameModel {
 
     private final int pegsPerRow = 4;
     private int currentIndex, currentRow, pegsPlaced;
+    private int previousRowsUsed= 0;
     private final int numberOfRows = 10;
     private final int MAX_PEGS = pegsPerRow * numberOfRows;
     private int numberOfTries;
@@ -18,7 +19,6 @@ public class GameModel {
     private final AtomicBoolean isUserInputEnabled = new AtomicBoolean(false);
     private GamePhase gamePhase = GamePhase.RUNNING;
 
-
     public GamePhase getGamePhase(){
         return gamePhase;
     }
@@ -26,6 +26,11 @@ public class GameModel {
 
     public int getNumberOfTries() {
         return numberOfTries;
+    }
+
+
+    public int getPreviousRowsUsed() {
+        return previousRowsUsed;
     }
 
 
@@ -129,6 +134,7 @@ public class GameModel {
 
     public void setupFirstGame(){
         numberOfTries = 1;
+        previousRowsUsed = currentRow;
         currentRow = 0;
         currentIndex = 0;
         pegsPlaced = 0;
